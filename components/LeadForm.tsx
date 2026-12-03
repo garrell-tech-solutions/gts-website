@@ -25,7 +25,7 @@ async function sendInquiry(form: InquiryForm): Promise<InquiryOutcome> {
 
 const LABEL = 'text-[15px] font-semibold text-gray-900 dark:text-gray-100'
 const CONTROL =
-  'mt-2 block w-full rounded-md border-gray-400 bg-white text-base text-gray-900 focus:border-primary-600 focus:ring-primary-600 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100'
+  'mt-2 block w-full rounded-sm border-gray-400 bg-white text-base text-gray-900 focus:border-primary-600 focus:ring-primary-600 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100'
 const LINK = 'text-primary-800 dark:text-primary-300 font-semibold underline'
 
 function ContactFallback() {
@@ -49,7 +49,7 @@ function Sent() {
   return (
     <div
       role="status"
-      className="bg-mint border-t-gold col-start-1 row-start-1 flex flex-col items-center justify-center gap-5 rounded-xl border-t-4 p-8 text-center sm:p-10 dark:bg-gray-900"
+      className="border-t-gold col-start-1 row-start-1 flex flex-col items-center justify-center gap-5 rounded-sm border-t-4 bg-white p-8 text-center sm:p-10 dark:bg-gray-950"
     >
       <span className="bg-primary-800 flex h-16 w-16 items-center justify-center rounded-full text-white">
         <svg
@@ -65,7 +65,7 @@ function Sent() {
           <path d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
       </span>
-      <p className="text-3xl font-bold text-gray-900 sm:text-4xl dark:text-gray-100">
+      <p className="font-serif text-3xl font-semibold text-gray-900 sm:text-4xl dark:text-gray-100">
         Thanks, I have it.
       </p>
       <p className="max-w-md text-xl text-balance text-gray-700 dark:text-gray-300">
@@ -112,7 +112,7 @@ export default function LeadForm() {
       <form
         onSubmit={onSubmit}
         inert={delivered}
-        className={`col-start-1 row-start-1 flex flex-col gap-5 rounded-xl border border-gray-300 bg-white p-5 sm:p-10 dark:border-gray-700 dark:bg-gray-950 ${delivered ? 'invisible' : ''}`}
+        className={`border-primary-900/15 col-start-1 row-start-1 flex flex-col gap-5 rounded-sm border bg-white p-5 shadow-[0_24px_48px_-32px_rgb(3_51_4/0.35)] sm:p-10 dark:border-gray-700 dark:bg-gray-950 dark:shadow-none ${delivered ? 'invisible' : ''}`}
       >
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <label className={LABEL}>
@@ -176,7 +176,7 @@ export default function LeadForm() {
         <button
           type="submit"
           disabled={sending}
-          className="bg-gold text-primary-900 hover:bg-gold/90 mt-2 h-14 rounded-md text-lg font-bold transition-colors duration-200 disabled:cursor-wait disabled:opacity-70"
+          className="bg-gold text-primary-900 hover:bg-gold/90 mt-2 h-14 rounded-sm text-lg font-semibold transition-colors duration-200 disabled:cursor-wait disabled:opacity-70"
         >
           {sending ? 'Sending…' : 'Send my project details'}
         </button>

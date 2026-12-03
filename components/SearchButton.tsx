@@ -18,7 +18,7 @@ const SearchButton = () => {
           viewBox="0 0 24 24"
           strokeWidth={1.5}
           stroke="currentColor"
-          className="hover:text-primary-700 dark:hover:text-primary-400 h-6 w-6 text-gray-900 dark:text-gray-100"
+          className="text-primary-100 h-6 w-6 hover:text-white"
         >
           <path
             strokeLinecap="round"
