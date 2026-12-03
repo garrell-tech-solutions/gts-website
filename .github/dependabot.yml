@@ -17,6 +17,9 @@ updates:
         update-types: [minor]
       site-patch:
         update-types: [patch]
+      site-security:
+        applies-to: security-updates
+        patterns: ['*']
 
   - package-ecosystem: npm
     directory: /design-system
@@ -33,3 +36,6 @@ updates:
         update-types: [minor]
       design-system-patch:
         update-types: [patch]
+      design-system-security:
+        applies-to: security-updates
+        patterns: ['*']
