@@ -100,7 +100,7 @@ Custom line-height tokens extend the scale: `--line-height-11: 2.75rem`, `12: 3r
 | ------------------ | ------------------------------------------------------------------------------------------------------ |
 | Hero H1            | `text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight`                         |
 | Page H1            | `text-3xl leading-9 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14 font-extrabold tracking-tight` |
-| Card / post title  | `text-2xl leading-8 font-bold tracking-tight`                                                          |
+| Post title         | `text-2xl leading-8 font-bold tracking-tight`                                                          |
 | Eyebrow (hero)     | `text-xs sm:text-sm font-semibold uppercase tracking-[0.25em]` + `PRIMARY`                             |
 | Section heading    | `text-xs sm:text-sm font-semibold uppercase tracking-[0.2em]` + `PRIMARY`                              |
 | Band label         | `text-sm sm:text-base font-semibold uppercase tracking-[0.2em]` at `primary-800/70`                    |
@@ -137,7 +137,6 @@ So: 768px measure by default, 1024px from the `xl` breakpoint, where horizontal 
 - Section heading to content: `mb-5`
 - Full-bleed band internals: `py-6`, `px-4` mobile / `sm:px-10`
 - Panel padding: `p-5 sm:p-6`
-- Card body padding: `p-6`
 - Grid gaps: `gap-3` (badge grids), `gap-4` (lists), `gap-6` / `gap-8` (major columns)
 
 ### Bleed patterns
@@ -261,22 +260,15 @@ Competencies, differentiators, and the principal's experience on the capability 
 
 Stacks on mobile, becomes a 176px label column at `sm`.
 
-### Blog card
+### Project showcase
 
-```tsx
-<div className="overflow-hidden rounded-md border-2 border-gray-200/60 dark:border-gray-700/60">
-  <Image className="object-cover object-center md:h-36 lg:h-48" width={544} height={306} />
-  <div className="p-6">
-    <h2 className="mb-3 text-2xl leading-8 font-bold tracking-tight">{title}</h2>
-    <p className="prose mb-3 max-w-none text-gray-500 dark:text-gray-400">{description}</p>
-    <a className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 text-base leading-6 font-medium">
-      Learn more &rarr;
-    </a>
-  </div>
-</div>
-```
+`components/ProjectShowcase.tsx`, used on `/projects`. A tab list of projects beside one panel per project; choosing a tab swaps the panel in place. The projects, their screenshots, and their copy live in `data/projectsData.ts`.
 
-Card images are 544x306 (16:9). Outer wrapper is `max-w-[544px] p-4 md:w-1/2`.
+- **Tab:** small uppercase kind label over a serif title. The selected tab has a 2px gold left border and a white ground (`gray-900` in dark mode).
+- **Panel:** a screenshot in a browser-style frame (mint title bar with the site's host name), a caption, then the kind, title, description, a gold "Visit" button, and a ruled list of highlights.
+- **Screenshots** are 1440x900 WebP files in `public/static/images/projects/`. A project with more than one gets a row of toggle buttons beside the caption.
+- **Linking:** `/projects#<project id>` opens the page on that project, and choosing a tab updates the address.
+- Every panel is in the page's HTML and the unselected ones are `hidden`, so search engines and readers without scripts still get all of the text.
 
 ### Tag
 
