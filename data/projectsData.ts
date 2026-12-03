@@ -19,12 +19,6 @@ const projectsData: Project[] = [
     href: 'https://splitbench.com/',
   },
   {
-    title: 'Open Source Predictive Dialer',
-    description: `Join my journey learning predictive dialers by building one`,
-    imgSrc: '/static/images/gts-dialer.png',
-    href: 'https://github.com/garrell-tech-solutions/dialer',
-  },
-  {
     title: 'Callpurity Dashboard',
     description: `Unlock the power of your outbound calling strategy with the Callpurity Dashboard – a robust platform designed to transform raw data into actionable insights.`,
     imgSrc: '/static/images/CP_FullLogo_Standard.png',
