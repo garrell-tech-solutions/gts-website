@@ -4,6 +4,8 @@ const siteMetadata = {
   author: 'Jeremy Garrell',
   headerTitle: 'Garrell Tech Solutions',
   description: 'GTS journey through tech',
+  summary:
+    'Custom software development, cloud engineering, and fractional CTO services for businesses, federal primes, and agencies.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://garrellts.com',

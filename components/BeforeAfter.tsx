@@ -34,12 +34,15 @@ const ORDERS = [
   },
 ]
 
-const LABEL = 'mb-3 text-xs font-semibold tracking-[0.2em] uppercase sm:text-sm'
-const FRAME = 'overflow-hidden rounded-lg border border-gray-300 md:h-[300px]'
+const CARD =
+  'border-primary-900/15 overflow-hidden rounded-sm border bg-white text-left shadow-[0_28px_56px_-28px_rgb(0_0_0/0.55)] md:h-[304px]'
+const CARD_LABEL =
+  'border-b border-gray-200 px-4.5 py-3 text-xs font-semibold tracking-[0.18em] uppercase'
 
 function Spreadsheet() {
   return (
-    <div className={`${FRAME} bg-gray-50 text-gray-700`}>
+    <div className={`${CARD} text-gray-700`}>
+      <p className={`${CARD_LABEL} text-gray-600`}>Today</p>
       <div className="flex gap-0.5 border-b border-gray-300 bg-gray-100 px-2.5 pt-2 text-xs">
         <span className="rounded-t border border-b-0 border-gray-300 bg-white px-3 py-1.5 whitespace-nowrap">
           Orders_FINAL_v3.xlsx
@@ -76,29 +79,32 @@ function Spreadsheet() {
 
 function OrdersApp() {
   return (
-    <div
-      className={`${FRAME} border-t-gold flex flex-col gap-3 border-t-4 bg-white p-5 text-gray-900`}
-    >
-      <div className="flex items-center justify-between">
-        <p className="text-lg font-bold">Orders</p>
-        <p className="bg-primary-800 rounded px-2.5 py-1 text-xs font-semibold text-white">
-          + New order
-        </p>
-      </div>
-      {ORDERS.map((o) => (
-        <div
-          key={o.name}
-          className="flex items-center gap-3 rounded-lg border border-gray-200 px-3.5 py-3 text-sm"
-        >
-          <span className="min-w-0 grow truncate font-semibold">{o.name}</span>
-          <span className="hidden whitespace-nowrap text-gray-600 sm:inline md:hidden xl:inline">
-            {o.due}
-          </span>
-          <span className={`rounded px-2 py-1 text-xs font-semibold whitespace-nowrap ${o.tone}`}>
-            {o.status}
-          </span>
+    <div className={`${CARD} text-gray-900`}>
+      <p className={`${CARD_LABEL} text-primary-800`}>With your software</p>
+      <div className="flex flex-col gap-3 p-5">
+        <div className="flex items-center justify-between">
+          <p className="font-serif text-xl font-semibold">Orders</p>
+          <p className="bg-primary-800 rounded-sm px-2.5 py-1 text-xs font-semibold text-white">
+            + New order
+          </p>
         </div>
-      ))}
+        {ORDERS.map((o) => (
+          <div
+            key={o.name}
+            className="flex items-center gap-3 rounded-sm border border-gray-200 px-3.5 py-3 text-sm"
+          >
+            <span className="min-w-0 grow truncate font-semibold">{o.name}</span>
+            <span className="hidden whitespace-nowrap text-gray-600 sm:inline md:hidden xl:inline">
+              {o.due}
+            </span>
+            <span
+              className={`rounded-sm px-2 py-1 text-xs font-semibold whitespace-nowrap ${o.tone}`}
+            >
+              {o.status}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -107,30 +113,24 @@ export default function BeforeAfter() {
   return (
     <div
       aria-hidden="true"
-      className="mt-12 grid grid-cols-1 items-start gap-4 text-left md:grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)] md:gap-0"
+      className="mt-14 grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] md:gap-6"
     >
-      <div>
-        <p className={`${LABEL} text-gray-600 dark:text-gray-400`}>Today</p>
-        <Spreadsheet />
-      </div>
-      <div className="flex items-center justify-center md:h-[330px]">
+      <Spreadsheet />
+      <div className="bg-gold ring-primary-900 mx-auto flex h-14 w-14 items-center justify-center rounded-full ring-[6px]">
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-gold h-10 w-10 rotate-90 md:h-14 md:w-14 md:rotate-0"
+          className="text-primary-900 h-6.5 w-6.5 rotate-90 md:rotate-0"
         >
           <path d="M4 12h15" />
           <path d="M13 6l6 6-6 6" />
         </svg>
       </div>
-      <div>
-        <p className={`${LABEL} text-primary-800 dark:text-primary-300`}>With your software</p>
-        <OrdersApp />
-      </div>
+      <OrdersApp />
     </div>
   )
 }

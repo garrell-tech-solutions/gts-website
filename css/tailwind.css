@@ -7,8 +7,9 @@
 /* Core theme configuration */
 @theme {
   /* Font families */
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, Cambria, 'Times New Roman', serif;
 
   /* Colors */
   /* Brand ramp derived from the GTS logo (public/static/images/gts-logo-full-color.png):
@@ -26,7 +27,10 @@
   --color-primary-950: oklch(0.19 0.065 142.9);
 
   --color-gold: oklch(0.7461 0.1447 90.89);
+  /* Gold fails contrast as text on a light ground; gold-ink is the same hue dark enough to read. */
+  --color-gold-ink: oklch(0.5412 0.1106 87.71);
   --color-mint: oklch(0.9656 0.0226 183.19);
+  --color-paper: oklch(0.9813 0.0058 153.78);
 
   --color-gray-50: oklch(0.985 0.002 247.839);
   --color-gray-100: oklch(0.967 0.003 264.542);
@@ -46,6 +50,11 @@
   --line-height-13: 3.25rem;
   --line-height-14: 3.5rem;
 
+  /* The gap <main> keeps between the page content and the header and footer. A page whose
+     outer sections paint their own full-bleed ground cancels it with -mt-main-top / -mb-main-bottom. */
+  --spacing-main-top: 2.5rem;
+  --spacing-main-bottom: 4rem;
+
   /* Z-index values */
   --z-60: 60;
   --z-70: 70;
@@ -61,6 +70,18 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  :root {
+    --page-ground: var(--color-paper);
+  }
+
+  .dark {
+    --page-ground: var(--color-gray-950);
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+  }
+
   *,
   ::after,
   ::before,
@@ -93,12 +114,10 @@
         color: var(--color-primary-700);
       }
     }
-    & :where(h1, h2) {
-      font-weight: 700;
-      letter-spacing: var(--tracking-tight);
-    }
-    & h3 {
+    & :where(h1, h2, h3) {
+      font-family: var(--font-serif);
       font-weight: 600;
+      letter-spacing: var(--tracking-tight);
     }
     & :where(code):not(pre code) {
       color: var(--color-indigo-500);
@@ -138,6 +157,35 @@
       color: var(--color-gray-100);
     }
   }
+}
+
+/* Paints a full-viewport-width ground behind a section that stays inside the page measure.
+   The body clips the part that would otherwise sit under the scrollbar. */
+@utility bleed {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    translate: -50% 0;
+    background: var(--bleed-ground);
+  }
+}
+
+/* Green ground that stops short of the section's bottom edge, so the last block in the
+   section sits half on green and half on the page. */
+@utility hero-ground {
+  --hero-overlap: 9.5rem;
+  --bleed-ground: linear-gradient(
+    to bottom,
+    var(--color-primary-900) calc(100% - var(--hero-overlap)),
+    var(--page-ground) calc(100% - var(--hero-overlap))
+  );
 }
 
 .task-list-item::before {
