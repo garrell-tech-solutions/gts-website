@@ -7,10 +7,11 @@ interface Props {
   headingId: string
   lead?: string
   aside?: ReactNode
+  children?: ReactNode
 }
 
 // The green ground runs up to the header, so the section cancels the gap <main> keeps above pages.
-export default function PageHero({ eyebrow, title, headingId, lead, aside }: Props) {
+export default function PageHero({ eyebrow, title, headingId, lead, aside, children }: Props) {
   return (
     <section
       aria-labelledby={headingId}
@@ -31,6 +32,7 @@ export default function PageHero({ eyebrow, title, headingId, lead, aside }: Pro
         </div>
         {aside}
       </div>
+      {children}
     </section>
   )
 }

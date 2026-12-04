@@ -197,11 +197,11 @@ Renders `text-[13px] font-semibold tracking-[0.2em] uppercase` in brand green ov
 
 ### Page hero
 
-`components/PageHero.tsx`: the full-width green band that opens the capability statement and about pages. Eyebrow, gold hairline, serif `h1` in white, an optional lead line, and an optional `aside` (a contact card, an avatar). It cancels the main top gap so the green meets the header. The homepage has its own centered hero.
+`components/PageHero.tsx`: the full-width green band that opens the capability statement and about pages. Eyebrow, gold hairline, serif `h1` in white, an optional lead line, an optional `aside` (buttons, an avatar), and optional `children` set below the title row (the capability statement's stat strip, white figures with gold suffixes on hairline cells). It cancels the main top gap so the green meets the header. The homepage has its own centered hero.
 
 ### Closing band
 
-The last section of the homepage and the capability statement sits on a full-width mint ground that meets the footer:
+The last section of the homepage sits on a full-width mint ground that meets the footer:
 
 ```tsx
 className =
@@ -219,7 +219,7 @@ className =
   'bg-gold text-primary-900 hover:bg-gold/90 rounded-sm px-4 py-3 text-center text-sm font-semibold transition-colors duration-200'
 ```
 
-Gold fill, dark green text, no border, no shadow. Wide variant uses `px-5 py-3`. The one outline button is "Start a project" in the header (`border-gold text-gold`, filling gold on hover), shown from `xl`. Other secondary actions are plain links.
+Gold fill, dark green text, no border, no shadow. Wide variant uses `px-5 py-3`. Outline buttons are "Start a project" in the header (`border-gold text-gold`, filling gold on hover), shown from `xl`, and "Book a 30-min call" beside Download PDF in the capability statement's hero (`border-gold text-white`, a light gold wash on hover). Other secondary actions are plain links.
 
 ### Stat rule
 
@@ -233,13 +233,17 @@ Figures are serif, `font-semibold`, in brand green; a `+` suffix is `gold-ink` (
 
 ### Organization list
 
-`OrganizationList` in `components/SocialProof.tsx`. `layout="wall"` centers a 44px mark over each serif name (homepage). `layout="row"` sets a 36px mark beside the name under a left-aligned heading (capability statement). An organization with no logo gets the line-art building icon. The list of organizations comes from `data/capabilityStatement.ts`, so the homepage and the capability statement cannot disagree about who the company has worked for.
+`OrganizationList` in `components/SocialProof.tsx` centers a 44px mark over each serif name (homepage). An organization with no logo gets the line-art building icon. The list of organizations comes from `data/capabilityStatement.ts`, so the homepage and the capability statement cannot disagree about who the company has worked for.
 
 Icons are inline SVG, 24px viewBox, `stroke="currentColor"`, round caps and joins. No icon library. Line-art only, no fills.
 
+### Briefing layout
+
+The capability statement is a sidebar beside a main column from `lg`: `grid lg:grid-cols-[20rem_minmax(0,1fr)]`. The sidebar holds the company data (a white card with a 3px gold top border) and the point of contact (a mint panel). It is sticky at `top-6`, capped at the window height less 3rem, and scrolls on its own when taller, so the contact never falls below the fold. Below `lg` it stacks above the main column. The main column runs overview, past performance, competencies, differentiators, technologies. Differentiators are cards; the one that leads is filled `primary-900`.
+
 ### Ruled list
 
-Competencies, differentiators, and the principal's experience on the capability statement are lists where each item carries a top hairline:
+Competencies, technologies, and the principal's experience on the capability statement are lists where each item carries a top hairline:
 
 ```tsx
 <li className={`border-t py-5 ${HAIRLINE}`}>

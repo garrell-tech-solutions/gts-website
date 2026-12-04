@@ -2,7 +2,7 @@
 // has no room for them next to the phone number. The logo already links home.
 const headerNavLinks = [
   { href: '/', title: 'Home', mobileOnly: true },
-  { href: '/capability-statement', title: 'Capabilities' },
+  { href: '/capability-statement', title: 'Capability Statement' },
   { href: '/blog', title: 'Blog' },
   { href: '/tags', title: 'Tags', mobileOnly: true },
   { href: '/projects', title: 'Projects' },
