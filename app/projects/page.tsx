@@ -6,7 +6,7 @@ import { genPageMetadata } from 'app/seo'
 export const metadata = genPageMetadata({
   title: 'Projects',
   description:
-    'Products built and client software delivered by Garrell Tech Solutions: Plaza Promo, Splitbench, the Callpurity Dashboard, and the ACA Client Tracker.',
+    'Products built and client software delivered by Garrell Tech Solutions: CurbCensus, Plaza Promo, Splitbench, the Callpurity Dashboard, and the ACA Client Tracker.',
 })
 
 export default function Projects() {
