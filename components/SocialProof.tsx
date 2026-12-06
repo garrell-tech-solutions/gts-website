@@ -70,26 +70,12 @@ function OrganizationMark({ logo, size }: { logo?: string; size: number }) {
   )
 }
 
-// "wall" centers each mark over its name; "row" sets them side by side under a left-aligned heading.
-export function OrganizationList({
-  organizations,
-  layout,
-}: {
-  organizations: Organization[]
-  layout: 'wall' | 'row'
-}) {
-  const wall = layout === 'wall'
-
+export function OrganizationList({ organizations }: { organizations: Organization[] }) {
   return (
-    <ul
-      className={`flex flex-wrap font-serif text-[17px] leading-snug text-gray-900 dark:text-gray-100 ${wall ? 'justify-center gap-x-10 gap-y-8 text-center sm:gap-x-16' : 'gap-x-12 gap-y-5'}`}
-    >
+    <ul className="flex flex-wrap justify-center gap-x-10 gap-y-8 text-center font-serif text-[17px] leading-snug text-gray-900 sm:gap-x-16 dark:text-gray-100">
       {organizations.map(({ name, logo }) => (
-        <li
-          key={name}
-          className={`flex items-center gap-3 ${wall ? 'max-w-32 flex-col sm:max-w-none' : ''}`}
-        >
-          <OrganizationMark logo={logo} size={wall ? 44 : 36} />
+        <li key={name} className="flex max-w-32 flex-col items-center gap-3 sm:max-w-none">
+          <OrganizationMark logo={logo} size={44} />
           {name}
         </li>
       ))}

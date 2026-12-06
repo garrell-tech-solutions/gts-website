@@ -97,7 +97,7 @@ function TrackRecord() {
       </div>
       <div className="mt-12 flex flex-col items-center gap-7 sm:mt-14">
         <p className={`${EYEBROW} text-xs text-gray-600 dark:text-gray-400`}>Delivered for</p>
-        <OrganizationList organizations={DELIVERED_FOR} layout="wall" />
+        <OrganizationList organizations={DELIVERED_FOR} />
       </div>
     </section>
   )
