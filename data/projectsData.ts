@@ -18,6 +18,35 @@ export interface Project {
 
 const projectsData: Project[] = [
   {
+    id: 'curbcensus',
+    title: 'CurbCensus',
+    kind: 'Product',
+    description:
+      'Live maps and permit compliance for shared scooters and bikes, built for city transportation staff.',
+    highlights: [
+      'A live map of every listed vehicle, read from each operator’s feed once a minute and filterable by operator, status, vehicle type, and area.',
+      'A daily deployment report: each operator’s peak fleet for any day, and how many vehicles were ready when operating hours began.',
+      'Each fleet measured against the city’s caps, parking zones, no-ride zones, and operating hours, with every number shown beside its threshold rather than as a pass or fail.',
+      'A public dashboard residents can open without signing in.',
+      'A city’s ordinance and boundaries are settings, so a new city is a setup rather than a rebuild.',
+    ],
+    href: 'https://curbcensus.com/',
+    screenshots: [
+      {
+        label: 'Home',
+        src: '/static/images/projects/curbcensus-home.webp',
+        alt: 'CurbCensus home page: the headline “Shared scooters on your streets, on your terms.” over a photo of parked scooters, with a request-a-demo button and the top of the live map below.',
+        caption: 'The home page, written for city transportation staff.',
+      },
+      {
+        label: 'Live map',
+        src: '/static/images/projects/curbcensus-live-map.webp',
+        alt: 'CurbCensus live map: filters for operator, status, vehicle type, and area beside a street map of 403 vehicles, shaped by operator and colored by status, with service areas and no-ride and no-parking zones outlined.',
+        caption: 'The live map, filled from three operators’ public feeds.',
+      },
+    ],
+  },
+  {
     id: 'plaza-promo',
     title: 'Plaza Promo',
     kind: 'Product',
