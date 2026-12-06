@@ -60,13 +60,9 @@ function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="hero-ground bleed text-center">
       <div className="h-px bg-white/15" />
-      <p className={`${EYEBROW} text-primary-300 pt-14 sm:pt-20`}>
-        Custom software and fractional CTO services
-      </p>
-      <div className="bg-gold mx-auto mt-3.5 h-px w-12" />
       <h1
         id="hero-heading"
-        className="mx-auto mt-6 text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-white sm:text-[2.75rem] md:text-[3.25rem] xl:text-7xl"
+        className="mx-auto pt-14 text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-white sm:pt-20 sm:text-[2.75rem] md:text-[3.25rem] xl:text-7xl"
       >
         <span className="block">Your business requirements,</span>
         <span className="text-gold block font-medium italic">shipped as working software.</span>

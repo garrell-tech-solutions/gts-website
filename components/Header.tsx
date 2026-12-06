@@ -7,6 +7,12 @@ import SectionContainer from './SectionContainer'
 import ThemeSwitch from './ThemeSwitch'
 import SearchButton from './SearchButton'
 
+// On a phone the name stacks on two lines, so it fits beside the header's buttons. Below 340px
+// even that does not fit, and the logo stands alone.
+const TITLE_BREAK = siteMetadata.headerTitle.lastIndexOf(' ')
+const TITLE_LEAD = siteMetadata.headerTitle.slice(0, TITLE_BREAK)
+const TITLE_LAST = siteMetadata.headerTitle.slice(TITLE_BREAK + 1)
+
 const Header = () => {
   return (
     <header
@@ -17,8 +23,9 @@ const Header = () => {
           <Link href="/" aria-label={siteMetadata.headerTitle} className="shrink-0">
             <div className="flex items-center gap-3">
               <Image src="/static/favicons/symbol.png" alt="Logo" width={36} height={36} />
-              <div className="hidden font-serif text-xl font-semibold whitespace-nowrap text-white sm:block">
-                {siteMetadata.headerTitle}
+              <div className="hidden font-serif text-[15px] leading-tight font-semibold text-white min-[340px]:block sm:text-xl sm:whitespace-nowrap">
+                <span className="block sm:inline">{TITLE_LEAD}</span>{' '}
+                <span className="block sm:inline">{TITLE_LAST}</span>
               </div>
             </div>
           </Link>
