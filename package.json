@@ -79,6 +79,14 @@
     "pliny/js-yaml": "^4.3.2",
     "next/postcss": "^8.5.34",
     "@tailwindcss/typography/postcss-selector-parser": "^6.1.6",
-    "lint-staged/yaml": "^2.9.1"
+    "lint-staged/yaml": "^2.9.1",
+    "svgo/css-select": "^7.0.0",
+    "svgo/css-what": "^8.1.0",
+    "mdx-bundler/uuid": "^11.1.1",
+    "remark-mdx-frontmatter/toml": "^5.0.1",
+    "@contentlayer2/source-files/zod": "^4.6.6",
+    "@opentelemetry/sdk-trace-node/@opentelemetry/propagator-jaeger": "^2.9.0",
+    "rehype-katex/katex": "^0.18.2",
+    "micromark-extension-math/katex": "^0.18.2"
   }
 }
