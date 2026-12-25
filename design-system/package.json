@@ -30,7 +30,7 @@
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.0.5",
+    "@tailwindcss/cli": "^4.3.5",
     "@types/react": "^19.3.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
