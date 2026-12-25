@@ -71,9 +71,9 @@ module.exports = () => {
     reactStrictMode: true,
     trailingSlash: false,
     pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
-    eslint: {
-      dirs: ['app', 'components', 'layouts', 'scripts'],
-    },
+    // Without these, `next dev` writes an AGENTS.md into the repository.
+    agentRules: false,
+    experimental: { agentUpgrade: false },
     images: {
       remotePatterns: [
         {
