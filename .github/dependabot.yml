@@ -10,6 +10,10 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    # typescript-eslint refuses to run on TypeScript 7, and eslint-config-next depends on it.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       site-major:
         update-types: [major]
